@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <title>InvoiceGuard | Invoice Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">I</div>
+      <div>
+        <h2>InvoiceGuard</h2>
+        <span>INVOICE INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#dashboard" class="nav-link active">
+        <span>▦</span> Dashboard
+      </a>
+      <a href="#upload" class="nav-link">
+        <span>＋</span> Upload Invoice
+      </a>
+      <a href="#history" class="nav-link">
+        <span>◷</span> Invoice History
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-status">
+        <span class="status-dot"></span>
+        API Connected
+      </div>
+      <p>InvoiceGuard v1.0</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ACCOUNTS PAYABLE</p>
+        <h1>Invoice Dashboard</h1>
+        <p class="subtitle">Monitor invoices, verify extracted data and identify potential duplicates.</p>
+      </div>
+
+      <button class="primary-button" id="topUploadButton">
+        + Upload Invoice
+      </button>
+    </header>
+
+    <section id="dashboard" class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-heading">
+          <span>Total Invoices</span>
+          <span class="stat-icon blue">▤</span>
+        </div>
+        <h2 id="totalCount">0</h2>
+        <p>Invoices processed</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-heading">
+          <span>Needs Review</span>
+          <span class="stat-icon orange">!</span>
+        </div>
+        <h2 id="reviewCount">0</h2>
+        <p>Require manual attention</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-heading">
+          <span>Potential Duplicates</span>
+          <span class="stat-icon red">↗</span>
+        </div>
+        <h2 id="duplicateCount">0</h2>
+        <p>Possible repeated invoices</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-heading">
+          <span>Looks Consistent</span>
+          <span class="stat-icon green">✓</span>
+        </div>
+        <h2 id="consistentCount">0</h2>
+        <p>Passed automated checks</p>
+      </article>
+    </section>
+
+    <section id="upload" class="panel upload-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DOCUMENT PROCESSING</p>
+          <h2>Upload an invoice</h2>
+          <p class="subtitle">Upload a PDF invoice to extract and verify its information.</p>
+        </div>
+      </div>
+
+      <form id="uploadForm">
+        <label for="invoiceFile" class="drop-zone" id="dropZone">
+          <div class="upload-icon">↑</div>
+          <h3 id="fileTitle">Choose an invoice PDF</h3>
+          <p id="fileDescription">Click here to browse your files</p>
+          <span class="file-limit">PDF format · Maximum 10 MB</span>
+          <input
+            type="file"
+            id="invoiceFile"
+            accept=".pdf,application/pdf"
+            hidden
+            required
+          >
+        </label>
+
+        <div class="upload-actions">
+          <span id="uploadMessage" class="message"></span>
+          <button type="submit" class="primary-button" id="processButton">
+            Process Invoice
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultSection" class="panel result-panel hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PROCESSING RESULT</p>
+          <h2>Invoice analysis</h2>
+        </div>
+        <span id="resultStatus" class="status-badge"></span>
+      </div>
+
+      <div id="resultSummary" class="result-summary"></div>
+
+      <div class="details-grid" id="invoiceDetails"></div>
+
+      <div id="duplicateNotice"></div>
+
+      <div class="subsection">
+        <h3>Line Items</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="lineItemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Verification Checks</h3>
+        <div id="verificationChecks" class="checks-list"></div>
+      </div>
+    </section>
+
+    <section id="history" class="panel history-panel">
+      <div class="section-heading history-heading">
+        <div>
+          <p class="eyebrow">RECORD MANAGEMENT</p>
+          <h2>Recent Invoices</h2>
+          <p class="subtitle">Previously processed invoices and their verification statuses.</p>
+        </div>
+        <button class="secondary-button" id="refreshButton">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Vendor</th>
+              <th>Invoice Number</th>
+              <th>Invoice Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Uploaded</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="6" class="empty-state">Loading invoice history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>InvoiceGuard · AI-assisted invoice verification</p>
+      <p>Automated checks do not replace human approval.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
