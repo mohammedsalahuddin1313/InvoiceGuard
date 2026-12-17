@@ -88,20 +88,110 @@ All tests should use synthetic invoices. Extraction results are checked against 
 
 **Manual verification:** Checked the API response and stored records.
 
-### Test 5 — Additional Edge Case
+### Test 5 — Missing Invoice Number (Synthetic Invoice)
 
-**Test input:** To be tested.
+**Test input:** Synthetic SUPERSTORE SUPPLIES invoice  
+**Invoice date:** 15 December 2026  
+**Invoice number:** Intentionally left blank  
+**Total:** INR 4,600.00
 
-**Scenario:** Upload an invoice containing a missing or unclear required field.
+**Expected behaviour:** InvoiceGuard should identify the missing invoice number and require human review.
 
-**Expected behaviour:**
-- Missing information should not be invented.
-- Uncertain fields should be identified.
-- InvoiceGuard should require human review.
+**Observed extraction:**
+- Vendor: SUPERSTORE SUPPLIES
+- Invoice number: Missing
+- Invoice date: 2026-12-15
+- Subtotal: INR 4,600.00
+- Discount: INR 100.00
+- Shipping: INR 100.00
+- Tax: INR 0.00
+- Total: INR 4,600.00
 
-**Observed result:** Pending testing.
+**Verification findings:**
+- Required vendor check passed.
+- Required invoice number check correctly flagged the missing value.
+- Required invoice date and total checks passed.
+- All three line-item calculations passed.
+- Subtotal, discount and total calculations passed.
+- Tax information was extracted.
+- Balance due could not be verified because the value was missing.
 
-**Outcome:** Pending.
+**Outcome:** Needs Review
+
+**Manual verification:** Compared the extracted fields and verification checks against the synthetic PDF.
+
+**Conclusion:** InvoiceGuard correctly identified the missing invoice number and prevented the invoice from being treated as ready for approval.
+
+### Test 6 — Incorrect Invoice Total (Synthetic Invoice)
+
+**Test input:** SUPERSTORE SUPPLIES invoice  
+**Invoice number:** SYN-2026-002  
+**Invoice date:** 16 December 2026  
+**Document type:** Digital PDF
+
+**Expected behaviour:** Detect that the printed invoice total does not match the calculated total.
+
+**Observed extraction:**
+- Vendor: SUPERSTORE SUPPLIES
+- Invoice number: SYN-2026-002
+- Subtotal: INR 4,600.00
+- Discount: INR 100.00
+- Shipping: INR 100.00
+- Tax: INR 0.00
+- Printed total: INR 5,000.00
+- Balance due: INR 5,000.00
+
+**Expected total:** INR 4,600.00
+
+**Detected discrepancy:** INR 400.00
+
+**Verification findings:**
+- All three line-item calculations passed.
+- Subtotal calculation passed.
+- Discount validation passed.
+- Total calculation correctly flagged a mismatch.
+- Balance due matched the printed invoice total.
+
+**Outcome:** Needs Review
+
+**Manual verification:** Independently recalculated the total using the printed subtotal, discount, shipping and tax values, then compared it with the invoice.
+
+**Conclusion:** InvoiceGuard correctly detected the deliberately incorrect printed total and required human review.
+
+### Test 7 — Clean Synthetic Invoice
+
+**Test input:** SUPERSTORE SUPPLIES invoice  
+**Invoice number:** SYN-2026-004  
+**Invoice date:** 17 December 2026  
+**Document type:** Digital PDF
+
+**Expected behaviour:** Extract all required fields and pass automated arithmetic and consistency checks.
+
+**Observed extraction:**
+- Vendor: SUPERSTORE SUPPLIES
+- Invoice number: SYN-2026-004
+- Subtotal: INR 4,600.00
+- Discount: INR 100.00
+- Shipping: INR 100.00
+- Tax: INR 0.00
+- Total: INR 4,600.00
+- Balance due: INR 4,600.00
+
+**Verification findings:**
+- All required field checks passed.
+- All three line-item calculations passed.
+- Subtotal calculation passed.
+- Discount validation passed.
+- Total calculation passed.
+- Tax information was extracted.
+- Balance due matched the invoice total.
+- No duplicate was detected.
+
+**Outcome:** Looks Consistent
+
+**Manual verification:** Compared the extracted values against the synthetic PDF and independently recalculated the invoice total.
+
+**Conclusion:** InvoiceGuard correctly identified a mathematically consistent invoice and assigned Looks Consistent. Human review is still required before any payment decision.
 
 ---
 

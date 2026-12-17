@@ -128,6 +128,11 @@ router.post("/upload", upload.single("invoice"), async (req, res) => {
     // Step 2: Extract invoice data using Gemini
     const invoiceData = await extractInvoiceData(extractedData.text);
 
+    console.log(
+      "Gemini extraction warnings:",
+      invoiceData.extractionWarnings
+    );
+    
     // Step 3: Verify extracted information
     const verification = verifyInvoice(invoiceData);
 
