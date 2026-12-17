@@ -252,4 +252,3 @@ The Gemini API key is configured as a Railway environment variable. SQLite data 
 
 ---
 
-**Built as a practical invoice extraction and verification prototype for the SmartDocs Associate Developer — Early Careers challenge.**
